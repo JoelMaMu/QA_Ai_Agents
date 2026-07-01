@@ -1,0 +1,49 @@
+# WebGoat modules targeted by the QA agents.
+# `id` is the stable key used everywhere else (CLI args, artifact filenames).
+# `owasp_category` follows the OWASP Top 10:2021 naming.
+modules:
+  - id: sqli
+    name: SQL Injection
+    owasp_category: "A03:2021 - Injection"
+    risk_level: critical
+    description: >
+      Lessons covering classic, blind, and numeric SQL injection against
+      the WebGoat training database.
+
+  - id: xss
+    name: Cross-Site Scripting
+    owasp_category: "A03:2021 - Injection"
+    risk_level: high
+    description: >
+      Reflected, stored, and DOM-based XSS lessons in WebGoat.
+
+  - id: auth
+    name: Authentication Flaws
+    owasp_category: "A07:2021 - Identification and Authentication Failures"
+    risk_level: high
+    description: >
+      Weak login flows, password reset abuse, and brute-force exposure.
+
+  - id: idor
+    name: Insecure Direct Object References
+    owasp_category: "A01:2021 - Broken Access Control"
+    risk_level: high
+    description: >
+      Access control lessons where object references can be manipulated
+      to reach other users' data.
+
+  - id: jwt
+    name: JSON Web Token Vulnerabilities
+    owasp_category: "A02:2021 - Cryptographic Failures"
+    risk_level: critical
+    description: >
+      JWT signature bypass, algorithm confusion, and token tampering
+      lessons.
+
+  - id: csrf
+    name: Cross-Site Request Forgery
+    owasp_category: "A01:2021 - Broken Access Control"
+    risk_level: medium
+    description: >
+      Lessons demonstrating forged state-changing requests without
+      proper anti-CSRF protections.

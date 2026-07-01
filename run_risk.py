@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""CLI entrypoint to run the Risk Agent in isolation.
+
+Usage:
+    python run_risk.py sqli xss jwt
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+
+from agents.risk_agent import RiskAgent
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Generate CVSS-based risk reports for one or more WebGoat modules."
+    )
+    parser.add_argument(
+        "modules",
+        nargs="+",
+        help="Module id(s) from config/webgoat_modules.yaml (e.g. sqli xss jwt)",
+    )
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+
+    try:
+        agent = RiskAgent()
+        generated = agent.run(args.modules)
+    except Exception as exc:
+        print(f"Run failed: {exc}", file=sys.stderr)
+        return 1
+
+    print("\nGenerated risk reports:")
+    for path in generated:
+        print(f"  - {path}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

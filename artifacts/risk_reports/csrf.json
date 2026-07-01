@@ -1,0 +1,10 @@
+{
+  "module_id": "csrf",
+  "module_name": "Cross-Site Request Forgery",
+  "owasp_category": "A01:2021 - Broken Access Control",
+  "declared_risk_level": "medium",
+  "cvss_vector": "AV:N/AC:L/PR:N/UI:R/S:C/C:N/I:L/A:N",
+  "cvss_base_score": 4.7,
+  "severity": "medium",
+  "justification": "CSRF is network-exploitable by any unauthenticated attacker who can trick a victim into visiting a malicious page, so AV:N, AC:L, and PR:N apply. User Interaction is Required because the attack depends on a logged-in victim clicking a link or loading an attacker-controlled resource. Scope is Changed because the attacker's malicious origin causes actions to execute in the context of the target web application (a different security domain). Impact is limited to Integrity:Low since CSRF forges state-changing requests on behalf of the victim but does not directly expose confidential data or disrupt availability, consistent with the module's medium declared risk and the typical OWASP A01 broken access control impact profile."
+}

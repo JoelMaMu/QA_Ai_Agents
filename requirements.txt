@@ -1,0 +1,7 @@
+langgraph
+anthropic
+pyyaml
+python-dotenv
+playwright
+pytest
+pytest-playwright

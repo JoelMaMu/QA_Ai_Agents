@@ -1,0 +1,10 @@
+{
+  "module_id": "idor",
+  "module_name": "Insecure Direct Object References",
+  "owasp_category": "A01:2021 - Broken Access Control",
+  "declared_risk_level": "high",
+  "cvss_vector": "AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+  "cvss_base_score": 7.1,
+  "severity": "high",
+  "justification": "IDOR vulnerabilities are exploitable over the network by any authenticated user (low privileges required) simply by manipulating object identifiers in requests, requiring no special complexity or user interaction. Confidentiality impact is High because an attacker can access arbitrary other users' records or sensitive data objects across the application. Integrity impact is rated Low rather than High because typical IDOR allows reading or modifying individual records but does not usually grant wholesale write access to all data. Availability is not meaningfully affected, as the attack pattern is primarily about unauthorized data access rather than disruption of service."
+}

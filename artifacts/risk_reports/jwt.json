@@ -1,0 +1,10 @@
+{
+  "module_id": "jwt",
+  "module_name": "JSON Web Token Vulnerabilities",
+  "owasp_category": "A02:2021 - Cryptographic Failures",
+  "declared_risk_level": "critical",
+  "cvss_vector": "AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
+  "cvss_base_score": 10.0,
+  "severity": "critical",
+  "justification": "JWT vulnerabilities such as algorithm confusion (e.g., 'none' algorithm or RS256-to-HS256 confusion) and signature bypass are exploitable remotely over the network without any authentication or user interaction, as an attacker can forge arbitrary tokens entirely on their own. The attack complexity is Low because well-known tooling and documented techniques make token tampering straightforward once the algorithm weakness is identified. Scope is Changed because a forged token typically allows the attacker to impersonate other users or elevate to administrative roles, breaking the authentication boundary of the broader application. Confidentiality and Integrity are both High since a successfully forged admin-level token grants full read and write access to protected resources, while Availability is not directly impacted by the token manipulation itself."
+}

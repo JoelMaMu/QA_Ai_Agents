@@ -1,0 +1,10 @@
+{
+  "module_id": "xss",
+  "module_name": "Cross-Site Scripting",
+  "owasp_category": "A03:2021 - Injection",
+  "declared_risk_level": "high",
+  "cvss_vector": "AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+  "cvss_base_score": 6.1,
+  "severity": "medium",
+  "justification": "XSS is exploitable over the network without authentication, making AV:N and PR:N appropriate. Attack complexity is Low because crafting and delivering a malicious script payload is straightforward once a vulnerable injection point is identified. User Interaction is Required since the victim must load or interact with the malicious content for the script to execute in their browser context. Scope is Changed because the injected script executes in the victim's browser security context rather than the attacker's, potentially stealing session tokens or performing actions on behalf of the user (Confidentiality:Low, Integrity:Low), but without direct server-side data destruction or availability impact."
+}

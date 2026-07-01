@@ -1,0 +1,10 @@
+{
+  "module_id": "sqli",
+  "module_name": "SQL Injection",
+  "owasp_category": "A03:2021 - Injection",
+  "declared_risk_level": "critical",
+  "cvss_vector": "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L",
+  "cvss_base_score": 9.4,
+  "severity": "critical",
+  "justification": "SQL injection is exploitable remotely over the network without authentication, and crafting a payload requires no special conditions, so AV:N, AC:L, and PR:N/UI:N are appropriate. Scope remains Unchanged because the attacker operates within the database tier the application already exposes, rather than pivoting to a separate security domain. Confidentiality and Integrity are both High because a successful injection can dump or modify entire tables, including credentials and sensitive records; Availability is Low rather than High because while a destructive DROP or long-running query is possible, full denial of service is not the primary or most common outcome of SQL injection in realistic deployments."
+}
